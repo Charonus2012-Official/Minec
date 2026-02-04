@@ -22,6 +22,7 @@ public class Textures {
             IntBuffer ib = BufferUtils.createIntBuffer(1);
             GL11.glGenTextures(ib);
             int id = ib.get(0);
+            idMap.put(resourceName, id);
             bind(id);
             GL11.glTexParameteri(3553, 10241, mode);
             GL11.glTexParameteri(3553, 10240, mode);

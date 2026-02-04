@@ -3,6 +3,7 @@ package com.mojang.rubydung;
 import com.mojang.rubydung.level.Chunk;
 import com.mojang.rubydung.level.Level;
 import com.mojang.rubydung.level.LevelRenderer;
+import com.mojang.rubydung.level.Tesselator;
 import java.io.IOException;
 import java.nio.Buffer;
 import java.nio.FloatBuffer;
@@ -29,6 +30,8 @@ public class RubyDung implements Runnable {
    private IntBuffer viewportBuffer = BufferUtils.createIntBuffer(16);
    private IntBuffer selectBuffer = BufferUtils.createIntBuffer(2000);
    private HitResult hitResult = null;
+   private int Block = 2;
+   private int MaxBlock = 6;
 
    public void init() throws LWJGLException, IOException {
       int col = 920330;
@@ -37,12 +40,16 @@ public class RubyDung implements Runnable {
       float fb = 1.0F;
       this.fogColor.put(new float[]{(col >> 16 & 0xFF) / 255.0F, (col >> 8 & 0xFF) / 255.0F, (col & 0xFF) / 255.0F, 1.0F});
       ((Buffer)this.fogColor).flip();
-      Display.setDisplayMode(new DisplayMode(1024, 768));
+      System.setProperty("org.lwjgl.opengl.Window.undecorated", "true");
+      DisplayMode desktop = Display.getDesktopDisplayMode();
+      Display.setDisplayMode(desktop);
+      Display.setResizable(false);
+      Display.setLocation(0, 0);
       Display.create();
       Keyboard.create();
       Mouse.create();
-      this.width = Display.getDisplayMode().getWidth();
-      this.height = Display.getDisplayMode().getHeight();
+      this.width = Display.getWidth();
+      this.height = Display.getHeight();
       GL11.glEnable(3553);
       GL11.glShadeModel(7425);
       GL11.glClearColor(fr, fg, fb, 0.0F);
@@ -178,12 +185,39 @@ public class RubyDung implements Runnable {
    }
 
    public void render(float a) {
+      if (Display.wasResized()) {
+         this.width = Display.getWidth();
+         this.height = Display.getHeight();
+         GL11.glViewport(0, 0, this.width, this.height);
+      }
+
       float xo = Mouse.getDX();
       float yo = Mouse.getDY();
       this.player.turn(xo, yo);
       this.pick(a);
 
       while (Mouse.next()) {
+         int dWheel = Mouse.getEventDWheel();
+         if (dWheel != 0) {
+            if (dWheel > 0) {
+               dWheel = 1;
+            }
+
+            if (dWheel < 0) {
+               dWheel = -1;
+            }
+
+            this.Block -= dWheel;
+
+            while (this.Block < 1) {
+               this.Block += 6;
+            }
+
+            while (this.Block > 6) {
+               this.Block -= 6;
+            }
+         }
+
          if (Mouse.getEventButton() == 0 && Mouse.getEventButtonState() && this.hitResult != null) {
             this.level.setTile(this.hitResult.x, this.hitResult.y, this.hitResult.z, 0);
          }
@@ -216,7 +250,7 @@ public class RubyDung implements Runnable {
                x++;
             }
 
-            this.level.setTile(x, y, z, 1);
+            this.level.setTile(x, y, z, this.Block);
          }
       }
 
@@ -243,7 +277,49 @@ public class RubyDung implements Runnable {
       }
 
       GL11.glDisable(2912);
+      this.drawGui(a);
       Display.update();
+   }
+
+   private void drawGui(float a) {
+      int screenWidth = this.width * 240 / this.height;
+      int screenHeight = 240;
+      GL11.glClear(256);
+      GL11.glMatrixMode(5889);
+      GL11.glLoadIdentity();
+      GL11.glOrtho(0.0, (double)screenWidth, (double)screenHeight, 0.0, 100.0, 300.0);
+      GL11.glMatrixMode(5888);
+      GL11.glLoadIdentity();
+      GL11.glTranslatef(0.0F, 0.0F, -200.0F);
+      GL11.glDisable(2884);
+      this.drawBlockIcon(this.Block, screenWidth - 8 - 32, 8, 32);
+      GL11.glEnable(2884);
+   }
+
+   private void drawBlockIcon(int tileId, int x, int y, int size) {
+      int terrainTexId = Textures.loadTexture("/terrain.png", 9728);
+      GL11.glEnable(3553);
+      Textures.bind(terrainTexId);
+      int texIndex = tileId - 1;
+      int tilesPerRow = 16;
+      float tile = 1.0F / 16.0F;
+      float pad = 0.0F;
+      float u0 = (float)(texIndex % tilesPerRow) * tile + pad;
+      float v0 = (float)(texIndex / tilesPerRow) * tile + pad;
+      float u1 = u0 + tile - pad * 2.0F;
+      float v1 = v0 + tile - pad * 2.0F;
+      GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+      GL11.glBegin(7);
+      GL11.glTexCoord2f(u0, v0);
+      GL11.glVertex2f((float)x, (float)y);
+      GL11.glTexCoord2f(u1, v0);
+      GL11.glVertex2f((float)(x + size), (float)y);
+      GL11.glTexCoord2f(u1, v1);
+      GL11.glVertex2f((float)(x + size), (float)(y + size));
+      GL11.glTexCoord2f(u0, v1);
+      GL11.glVertex2f((float)x, (float)(y + size));
+      GL11.glEnd();
+      GL11.glDisable(3553);
    }
 
    public static void checkError() {

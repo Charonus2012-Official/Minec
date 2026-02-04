@@ -12,7 +12,7 @@ public class LevelRenderer implements LevelListener {
    private int xChunks;
    private int yChunks;
    private int zChunks;
-   Tesselator t = new Tesselator();
+   public Tesselator t = new Tesselator();
 
    public LevelRenderer(Level level) {
       this.level = level;
@@ -80,12 +80,15 @@ public class LevelRenderer implements LevelListener {
             for (int z = z0; z < z1; z++) {
                GL11.glPushName(z);
                if (this.level.isSolidTile(x, y, z)) {
+                  int tileId = this.level.whatTile(x, y, z) & 0xFF;
                   GL11.glPushName(0);
 
                   for (int i = 0; i < 6; i++) {
                      GL11.glPushName(i);
                      this.t.init();
-                     Tile.rock.renderFace(this.t, x, y, z, i);
+                     if (Tile.tiles[tileId] != null) {
+                        Tile.tiles[tileId].renderFace(this.t, x, y, z, i);
+                     }
                      this.t.flush();
                      GL11.glPopName();
                   }
@@ -108,7 +111,10 @@ public class LevelRenderer implements LevelListener {
       GL11.glBlendFunc(770, 1);
       GL11.glColor4f(1.0F, 1.0F, 1.0F, (float)Math.sin(System.currentTimeMillis() / 100.0) * 0.2F + 0.4F);
       this.t.init();
-      Tile.rock.renderFace(this.t, h.x, h.y, h.z, h.f);
+      int tileId = this.level.whatTile(h.x, h.y, h.z) & 0xFF;
+      if (Tile.tiles[tileId] != null) {
+         Tile.tiles[tileId].renderFace(this.t, h.x, h.y, h.z, h.f);
+      }
       this.t.flush();
       GL11.glDisable(3042);
    }

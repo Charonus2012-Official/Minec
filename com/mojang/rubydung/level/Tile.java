@@ -1,13 +1,24 @@
 package com.mojang.rubydung.level;
 
 public class Tile {
-   public static Tile grass = new Tile(0);
-   public static Tile rock = new Tile(1);
-   public static Tile planks = new Tile(2);
+   public static Tile[] tiles = new Tile[256];
+   public static Tile grass = new Tile(1);
+   public static Tile cobblestone = new Tile(2);
+   public static Tile planks = new Tile(3);
+   public static Tile bricks = new Tile(4);
+   public static Tile stone_bricks = new Tile(5);
+   public static Tile stone = new Tile(6);
+   public final int id;
    private int tex = 0;
 
-   private Tile(int tex) {
-      this.tex = tex;
+   private Tile(int id) {
+      this.id = id;
+      if (tiles[id] != null) {
+         throw new RuntimeException("Duplicate tile ids!");
+      } else {
+         tiles[id] = this;
+         this.tex = id - 1;
+      }
    }
 
    public void render(Tesselator t, Level level, int layer, int x, int y, int z) {

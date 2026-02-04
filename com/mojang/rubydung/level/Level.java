@@ -29,7 +29,13 @@ public class Level {
          for (int y = 0; y < d; y++) {
             for (int z = 0; z < h; z++) {
                int i = (y * this.height + z) * this.width + x;
-               this.blocks[i] = (byte)(y <= d * 2 / 3 ? 1 : 0);
+               int block = 0;
+               if (y == 42) {
+                  block = 1;
+               } else if (y < 42) {
+                  block = 6;
+               }
+               this.blocks[i] = (byte)block;
             }
          }
       }
@@ -97,8 +103,14 @@ public class Level {
 
    public boolean isTile(int x, int y, int z) {
       return x >= 0 && y >= 0 && z >= 0 && x < this.width && y < this.depth && z < this.height
-         ? this.blocks[(y * this.height + z) * this.width + x] == 1
+         ? this.blocks[(y * this.height + z) * this.width + x] > 0
          : false;
+   }
+
+   public int whatTile(int x, int y, int z) {
+      return x >= 0 && y >= 0 && z >= 0 && x < this.width && y < this.depth && z < this.height
+              ? this.blocks[(y * this.height + z) * this.width + x]
+              : 0;
    }
 
    public boolean isSolidTile(int x, int y, int z) {

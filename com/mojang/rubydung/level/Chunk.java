@@ -47,15 +47,9 @@ public class Chunk {
             for (int y = this.y0; y < this.y1; y++) {
                for (int z = this.z0; z < this.z1; z++) {
                   if (this.level.isTile(x, y, z)) {
-                     int tex = y == this.level.depth * 2 / 3 ? 0 : 1;
-                     tiles++;
-
-                     if (y == 42) {
-                        Tile.grass.render(t, this.level, layer, x, y, z);
-                     } else if (y > 42) {
-                        Tile.planks.render(t, this.level, layer, x, y, z);
-                     } else {
-                        Tile.rock.render(t, this.level, layer, x, y, z);
+                     int tileId = this.level.whatTile(x, y, z) & 0xFF;
+                     if (Tile.tiles[tileId] != null) {
+                        Tile.tiles[tileId].render(t, this.level, layer, x, y, z);
                      }
                   }
                }
