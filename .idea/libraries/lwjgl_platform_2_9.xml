@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="lwjgl-platform-2.9">
+    <CLASSES />
+    <JAVADOC />
+    <NATIVE>
+      <root url="file://$USER_HOME$/AppData/Roaming/.minecraft/libraries/org/lwjgl/lwjgl/lwjgl-platform/2.9.0/lwjgl-platform-2.9.0-natives-windows" />
+    </NATIVE>
+    <SOURCES />
+  </library>
+</component>
