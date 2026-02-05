@@ -93,10 +93,10 @@ public class Player {
       if (this.onGround) {
          this.xd *= 0.8F;
          this.zd *= 0.8F;
-      }
-      if (Keyboard.isKeyDown(29)) {
-         this.xd *= 1.2F;
-         this.zd *= 1.2F;
+         if (Keyboard.isKeyDown(29)) {
+            this.xd *= 1.2F;
+            this.yd *= 1.2F
+         }
       }
    }
 
