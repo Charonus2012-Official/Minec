@@ -94,6 +94,10 @@ public class Player {
          this.xd *= 0.8F;
          this.zd *= 0.8F;
       }
+      if (Keyboard.isKeyDown(29)) {
+         this.xd *= 1.2F;
+         this.zd *= 1.2F;
+      }
    }
 
    public void move(float xa, float ya, float za) {
