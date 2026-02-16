@@ -19,36 +19,40 @@ rd-132211 is one of the early development versions of Minecraft, created during 
 
 ## Installation
 
-Currently no real way, you have to 
+Currently there are no releases, you have to compile it with JAVA 1.8, and than you have to get the LWJGL natives for your OS.
+
+### Installing the LWJGL natives.
+Download the lwjgl [here](https://sourceforge.net/projects/java-game-lib/files/Official%20Releases/LWJGL%202.9.0/lwjgl-2.9.0.zip/download).
+Extract the natives file for your OS.
+
 
 ## Usage
 
-[Add usage instructions here]
+Just play the game
 
 ## Credits
 
 - Original code: Notch (Markus Persson)
-- Texture additions and modifications: [Your name/handle]
+- Texture additions and modifications: Patrik Pilát
 
 ## License
 
-[Specify the license for your modifications]
+MIT License
 
 ## Changelog
 
 ### Current Version
 
 - Initial texture additions
-- [List specific textures or changes you've made]
+- Sprinting
 
 ### Planned Updates
 
 - Additional textures in development
-- [Any other planned features]
 
 ## Contributing
 
-[Add information about contributions if applicable]
+Jaromír Indra - Textures
 
 ## Notes
 
